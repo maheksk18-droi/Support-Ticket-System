@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Ticket System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- hamburger menu -->
+    <button id="menuToggle" class="menu-toggle">
+    ☰
+</button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>🎫 HelpDesk</h2>
+
+        <nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#tickets">Tickets</a>
+           <a href="#create-ticket">Create Ticket</a>
+            <a href="#agents">Agents</a>
+            <a href="#knowledge-base">Knowledge Base</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#">Settings</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Dashboard</h2>
+            <div class="user-info">
+                <span>🔔</span>
+                <span id="loggedInName">Admin</span>
+                <span>👤</span>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+            <h1>Welcome back, Admin!</h1>
+            <p>Here's what's happening with your support tickets today.</p>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Tickets</h3>
+                <h1 id="totalTickets">0</h1>
+                <p>All tickets</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>New Tickets</h3>
+                <h1 id="newTickets">0</h1>
+                <p>Awaiting response</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>In Progress</h3>
+                <h1 id="inProgressTickets">0</h1>
+                <p>Currently working</p>
+            </div>
+
+            <div class="stat-card">
+             <h3>Resolved</h3>
+               <h1 id="resolvedTickets">0</h1>
+                <p>Successfully resolved</p>
+            </div>
+
+        </section>
+
+        <!-- Create Ticket Section -->
+<section class="create-ticket" id="create-ticket">
+
+    <h2>Create New Ticket</h2>
+    <p>Fill in the details to create a support ticket.</p>
+
+    <form id="ticketForm">
+
+        <label>Customer Name</label>
+        <input type="text" id="customerName"
+        placeholder="Enter customer name" required>
+
+        <label>Customer Email</label>
+        <input type="email" id="customerEmail"
+        placeholder="Enter customer email" required>
+
+        <label>Ticket Subject</label>
+        <input type="text" id="ticketSubject"
+        placeholder="Enter ticket subject" required>
+
+        <label>Description</label>
+        <textarea id="ticketDescription"
+        placeholder="Describe your issue" required></textarea>
+
+        <label>Category</label>
+        <select id="ticketCategory" required>
+            <option value="">Select Category</option>
+            <option>Technical Support</option>
+            <option>Billing</option>
+            <option>Account Issue</option>
+            <option>General Inquiry</option>
+        </select>
+
+        <label>Priority</label>
+        <select id="ticketPriority" required>
+            <option value="">Select Priority</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+
+        <label>Assign Agent</label>
+        <select id="ticketAgent" required>
+            <option value="">Select Agent</option>
+            <option>Agent 1</option>
+            <option>Agent 2</option>
+        </select>
+
+        <button type="submit">Create Ticket</button>
+
+    </form>
+
+</section>
+
+        
+
+        <!-- Recent Tickets -->
+
+        <div class="ticket-filters">
+
+    <input
+        type="text"
+        id="searchTicket"
+        placeholder="Search tickets..."
+    >
+
+    <select id="filterPriority">
+        <option value="">All Priorities</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+    </select>
+
+    <select id="filterStatus">
+        <option value="">All Statuses</option>
+        <option value="New">New</option>
+        <option value="In Progress">In Progress</option>
+        <option value="On Hold">On Hold</option>
+        <option value="Resolved">Resolved</option>
+        <option value="Closed">Closed</option>
+    </select>
+
+</div>
+        <section class="recent-tickets">
+
+            <h2>Recent Tickets</h2>
+
+            <table>
+                <thead> 
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Subject</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ticketTableBody">
+                    <tr>
+                        <td>#1001</td>
+                        <td>Login Issue</td>
+                        <td>🔴 Critical</td>
+                        <td>New</td>
+                    </tr>
+
+                    <tr>
+                        <td>#1002</td>
+                        <td>Payment Problem</td>
+                        <td>🟠 High</td>
+                        <td>In Progress</td>
+                    </tr>
+
+                    <tr>
+                        <td>#1003</td>
+                        <td>Account Update</td>
+                        <td>🟡 Medium</td>
+                        <td>On Hold</td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </section>
+
+        <!-- Agents Section -->
+<section class="agents-section" id="agents">
+
+    <h2>Our Agents</h2>
+    <p>Manage support agents and their assigned tickets.</p>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Agent 1</h3>
+            <p>Assigned Tickets</p>
+            <h1 id="agent1Tickets">0</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Agent 2</h3>
+            <p>Assigned Tickets</p>
+            <h1 id="agent2Tickets">0</h1>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Knowledge Base Section -->
+<section class="knowledge-section" id="knowledge">
+
+    <h2>Knowledge Base</h2>
+    <p>Find answers to common questions.</p>
+
+    <input
+        type="text"
+        id="faqSearch"
+        placeholder="Search your question..."
+    >
+
+    <div id="faqList">
+
+        <div class="faq-item">
+            <h3>How to reset my password?</h3>
+            <p>Click on Forgot Password on the login page and follow the instructions.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How to track my ticket?</h3>
+            <p>Open the Recent Tickets section and click on View to check your ticket details.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How to update account details?</h3>
+            <p>Contact the support team and request an account details update.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How to contact support?</h3>
+            <p>Create a new support ticket using the Create Ticket form.</p>
+        </div>
+
+    </div>
+
+</section>
+        <!-- Ticket Details Section -->
+<section class="ticket-details" id="ticketDetails" style="display: none;">
+
+    <h2>Ticket Details</h2>
+
+    <p><strong>Ticket ID:</strong> <span id="detailId"></span></p>
+    <p><strong>Customer Name:</strong> <span id="detailName"></span></p>
+    <p><strong>Email:</strong> <span id="detailEmail"></span></p>
+    <p><strong>Subject:</strong> <span id="detailSubject"></span></p>
+    <p><strong>Description:</strong> <span id="detailDescription"></span></p>
+    <p><strong>Category:</strong> <span id="detailCategory"></span></p>
+    <p><strong>Priority:</strong> <span id="detailPriority"></span></p>
+    <p><strong>Status:</strong> <span id="detailStatus"></span></p>
+    <p><strong>Assigned Agent:</strong> <span id="detailAgent"></span></p>
+
+    <button type="button" onclick="closeTicketDetails()">Close</button>
+
+</section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+</html>
