@@ -101,14 +101,15 @@ if (logoutBtn) {
 
 }
 // Protect Dashboard
-if (window.location.pathname.endsWith("index.html")) {
-
+if (
+    window.location.pathname.endsWith("index.html") ||
+    window.location.pathname.endsWith("/")
+) {
     const loggedInUser = localStorage.getItem("loggedInUser");
 
     if (!loggedInUser) {
         window.location.href = "login.html";
     }
-
 }
 // Display Logged-in User Name
 const nameElement = document.getElementById("loggedInName");
